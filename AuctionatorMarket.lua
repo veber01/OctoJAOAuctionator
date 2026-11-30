@@ -11,6 +11,9 @@ local function DB()
     return d;
 end
 
+-- One-time, backward-compatible SavedVariables conversion at login.
+-- The prior six-field daily tables stay readable during conversion; every saved
+-- item is compacted, including items not scanned again this session.
 local function CompactSavedData()
     local metadata = AUCTIONATOR_SEARCH_METADATA;
     if (type(metadata) == "table") then

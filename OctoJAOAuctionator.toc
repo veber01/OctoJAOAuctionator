@@ -1,6 +1,6 @@
 ## Interface: 11200
 ## Title: OctoJAOAuctionator
-## Version: 1.1.7
+## Version: 1.1.8
 ## Author: Happyness
 ## Notes: Tweaked Auctionator for OctoWoW
 ## OptionalDeps: SellValue, pfUI

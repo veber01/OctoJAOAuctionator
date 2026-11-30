@@ -391,6 +391,17 @@ driver:SetScript("OnUpdate", function()
 	Step()
 end)
 
+local function IsUnrelatedPostingError(message)
+	if type(message) ~= "string" then return false end
+	if message == "Unknown unit" or message == "Unknown unit." then return true end
+	local keys = { "ERR_UNIT_NOT_FOUND", "ERR_UNKNOWN_UNIT" }
+	for i = 1, getn(keys) do
+		local text = G[keys[i]]
+		if type(text) == "string" and text ~= "" and message == text then return true end
+	end
+	return false
+end
+
 driver:RegisterEvent("UI_ERROR_MESSAGE")
 driver:RegisterEvent("AUCTION_HOUSE_CLOSED")
 driver:SetScript("OnEvent", function()
@@ -398,7 +409,11 @@ driver:SetScript("OnEvent", function()
 	if event == "AUCTION_HOUSE_CLOSED" then
 		post = nil
 	elseif event == "UI_ERROR_MESSAGE" and (post.state == "placing" or post.state == "ready" or post.state == "posting") then
-		Finish(string.format(ZT("Posting stopped: %s"), tostring(arg1)))
+		local message = arg1
+		if type(message) == "number" and type(arg2) == "string" then message = arg2 end
+		if not IsUnrelatedPostingError(message) then
+			Finish(string.format(ZT("Posting stopped: %s"), tostring(message)))
+		end
 	end
 end)
 

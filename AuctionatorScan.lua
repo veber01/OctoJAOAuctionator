@@ -127,6 +127,8 @@ end
 
 -----------------------------------------
 
+-- Persist only the icon filename for regular Interface\\Icons\\ textures.
+-- Nonstandard paths are preserved intact, so custom icons keep working.
 function Atr_MetadataCompactTexture(texture)
     if (type(texture) ~= "string" or texture == "") then return nil; end
     local _, _, icon = string.find(texture, "^[Ii]nterface\\[Ii]cons\\([^\\]+)$");
