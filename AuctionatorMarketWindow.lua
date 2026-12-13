@@ -191,7 +191,7 @@ local function UpdateDetails()
             end
             details:SetText(table.concat(lines, "\n"));
         else
-            metric1:SetText("Open a profession window to capture its recipes");
+            metric1:SetText("Open a profession window and click Refresh to capture its recipes");
             metric2:SetText("Recipes are saved automatically");
             details:SetText("Crafting estimates require auction prices for the finished item and every reagent.\n"
                 .."An unknown ingredient never counts as free.");

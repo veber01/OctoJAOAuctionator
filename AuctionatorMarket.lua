@@ -292,9 +292,9 @@ function M.ReadProfession()
             if (type(num) ~= "number" or num < 1) then num = 1; end
             local link = GetTradeSkillItemLink and GetTradeSkillItemLink(i);
             local outputName = name;
-            if (link and Atr_GetItemInfo) then
-                local knownName = Atr_GetItemInfo(link);
-                if (knownName and knownName ~= "") then outputName = knownName; end
+            if (type(link) == "string") then
+                local _, _, linkedName = string.find(link, "|h%[(.-)%]|h");
+                if (linkedName and linkedName ~= "") then outputName = linkedName; end
             end
             local n = (GetTradeSkillNumReagents and GetTradeSkillNumReagents(i)) or 0;
             local reagents = {};
@@ -337,13 +337,6 @@ function M.CraftingEstimate(recipe)
     if (output and table.getn(missing) == 0) then profit = output - cost; end
     return { cost = cost, output = output, profit = profit, missing = missing };
 end
-
-local observer = CreateFrame("Frame");
-observer:RegisterEvent("TRADE_SKILL_SHOW");
-observer:RegisterEvent("TRADE_SKILL_UPDATE");
-observer:SetScript("OnEvent", function()
-    M.ReadProfession();
-end);
 
 local sellMarketLastName, sellMarketLastAt;
 local function ShortMoney(v)
